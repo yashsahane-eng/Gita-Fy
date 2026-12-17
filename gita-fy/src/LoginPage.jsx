@@ -1,94 +1,80 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import { fetchUsers } from "./api";  // import API function
+import { useState } from 'react';
+import { authenticateDemoUser, DEMO_CREDENTIALS } from './demoAuth';
 import './LoginPage.css';
 
-// We now accept an 'onNavigate' function to switch to the register page
 function LoginPage({ onLogin, onNavigate }) {
-  // Add state to track user input and errors
-  const [formData, setFormData] = useState({ email: '', password: '' });
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const { email, password } = formData;
 
-  const onChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
-
-  // This function now sends data to the backend
-  const handleLoginSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
     setError('');
     try {
-      // Send the user's data to the backend
-      const response = await axios.post('/api/users/login', { email, password });
-      console.log('Login Successful! Token:', response.data.token);
-      // Save the token to remember the user
-      localStorage.setItem('token', response.data.token);
-      onLogin(); // Call the onLogin function from App.jsx on success
-    } catch (err) {
-      // Display any error messages from the backend
-      setError(err.response ? err.response.data.message : 'Login failed!');
+      const profile = authenticateDemoUser(email, password);
+      if (!profile) {
+        setError('Incorrect email or password. Check your details or use the demo credentials below.');
+        return;
+      }
+      onLogin(profile);
+    } catch {
+      setError('Browser storage is unavailable or invalid. Please enable local storage and try again.');
     }
   };
 
   return (
-    <div className="login-page-wrapper">
-      <div className="login-image-panel"></div>
-      <div className="login-form-panel">
-        <div className="decorations-bg">
-            <div className="decoration star" id="star1">✦</div>
-            <div className="decoration star" id="star2">✧</div>
-            <div className="decoration star" id="star3">✨</div>
-            <div className="decoration star" id="star4">✦</div>
-            <div className="decoration star" id="star5">✧</div>
-            <div className="decoration star" id="star6">✨</div>
-            <div className="decoration star" id="star7">✦</div>
-            <div className="decoration star" id="star8">✧</div>
-            <div className="decoration" id="planet1"></div>
-            <div className="decoration" id="planet2"></div>
-            <div className="decoration" id="planet3"></div>
-            <div className="decoration flower" id="flower1">❀</div>
-            <div className="decoration flower" id="flower2">✿</div>
-            <div className="decoration flower" id="flower3">❀</div>
-            <div className="decoration flower" id="flower4">✿</div>
-            <div className="decoration flower" id="flower5">❀</div>
-            <div className="decoration flower" id="flower6">✿</div>
-        </div>
+    <main className="login-page-wrapper">
+      <div className="login-image-panel" role="img" aria-label="Krishna in a peaceful setting" />
+      <section className="login-form-panel">
         <div className="login-container">
           <div className="login-logo">
-            <h1>Gita-Fy</h1>
+            <span className="auth-lotus" aria-hidden="true">ॐ</span>
+            <h1>Welcome to Gita-Fy</h1>
+            <p>Find a little clarity in timeless wisdom.</p>
           </div>
-          {/* Add a place to display error messages */}
-          {error && <p className="error-message">{error}</p>}
-          {/* Update the form to use the new submit handler */}
-          <form className="login-form" onSubmit={handleLoginSubmit}>
+          {error && <p className="error-message" role="alert">{error}</p>}
+          <form className="login-form" onSubmit={handleSubmit}>
             <div className="input-group">
-              <label htmlFor="email">Email Address</label>
-              {/* Add name, value, and onChange to connect the input to our state */}
-              <input type="email" id="email" name="email" value={email} onChange={onChange} required />
+              <label htmlFor="login-email">Email address</label>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                autoComplete="username"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
             </div>
             <div className="input-group">
-              <label htmlFor="password">Password</label>
-              {/* Add name, value, and onChange to connect the input to our state */}
-              <input type="password" id="password" name="password" value={password} onChange={onChange} required />
+              <label htmlFor="login-password">Password</label>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                required
+              />
             </div>
-            <div className="options-group">
-              <label className="remember-me">
-                <input type="checkbox" /> Remember Me
-              </label>
-            </div>
-            <button type="submit" className="login-button">Log In</button>
+            <button type="submit" className="login-button">Log in</button>
           </form>
-          {/* --- ADD THIS NEW SECTION FOR THE SIGN UP LINK --- */}
-          <div className="navigation-link">
-            <p>
-              Don't have an account?{' '}
-              <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('register'); }}>
-                Sign Up
-              </a>
-            </p>
-          </div>
+          <aside className="demo-credentials" aria-label="Demo login credentials">
+            <strong>Try the demo account</strong>
+            <span>Email: <code>{DEMO_CREDENTIALS.email}</code></span>
+            <span>Password: <code>{DEMO_CREDENTIALS.password}</code></span>
+          </aside>
+          <p className="navigation-link">
+            New here?{' '}
+            <button className="link-button" onClick={() => onNavigate('register')}>Create a local demo profile</button>
+          </p>
+          <p className="demo-notice">
+            Demo Mode — This application uses predefined data and browser storage. No real account or backend service is connected.
+          </p>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
 

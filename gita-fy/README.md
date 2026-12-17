@@ -1,12 +1,31 @@
-# React + Vite
+# Gita-Fy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Gita-Fy is a frontend-only portfolio demo for exploring predefined Bhagavad Gita wisdom. It does not connect to a backend, AI service, or external authentication provider.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```sh
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Build the static site with `npm run build`; preview it with `npm run preview`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Demo account
+
+- Email: `demo@gitafy.app`
+- Password: `GitaFy@123`
+
+Visitors may also register a temporary demo profile. Profiles, the demo session, and wisdom history are stored in browser `localStorage` and are not sent to a server. This is demonstration-only authentication, not secure production authentication.
+
+Wisdom selections use the predefined content in `src/gitaData.js` and local keyword matching; responses are not generated live.
+
+## Netlify
+
+This app is in the `gita-fy` repository subdirectory. Configure Netlify with:
+
+- Base directory: `gita-fy`
+- Build command: `npm run build`
+- Publish directory: `dist`
+
+`public/_redirects` provides the SPA fallback so direct routes load correctly. The root URL opens the login page for visitors without a local demo session.

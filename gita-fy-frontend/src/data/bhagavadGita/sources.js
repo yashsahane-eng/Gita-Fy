@@ -1,0 +1,38 @@
+export const sources = [
+  {
+    id: 'legacy-gitafy-content',
+    title: 'Existing Gita-Fy local dataset',
+    reference: 'src/gitaData.js',
+    translator: null,
+    license: 'Not recorded in the source project.',
+    status: 'unverified',
+    notes: 'The existing English renderings and explanations are retained for continuity. Their edition, translator, and reuse license have not been documented.',
+  },
+  {
+    id: 'gita-supersite-reference',
+    title: 'Gita Supersite, Indian Institute of Technology Kanpur',
+    reference: 'https://www.gitasupersite.iitk.ac.in/',
+    translator: null,
+    license: 'Research reference only; no translation text imported.',
+    status: 'reference-only',
+    notes: 'Consult edition-specific source and licensing terms before importing text.',
+  },
+  {
+    id: 'open-bhagavad-gita-reference',
+    title: 'Open Bhagavad Gita',
+    reference: 'https://openbhagavadgita.org/',
+    translator: null,
+    license: 'Research reference only; no translation text imported.',
+    status: 'reference-only',
+    notes: 'Verify the provenance and license of each selected text before reuse.',
+  },
+  {
+    id: 'shastralaya-reference',
+    title: 'Sanskrit digital text and commentary resources',
+    reference: 'https://shastralaya.github.io/gita/',
+    translator: null,
+    license: 'Research reference only; no text imported.',
+    status: 'reference-only',
+    notes: 'Use for research and cross-checking; not treated as an attribution or license grant.',
+  },
+];
